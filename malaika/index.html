@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Malaika 💖</title>
+
+<style>
+
+body{
+    margin:0;
+    background:linear-gradient(180deg,#ffd6e7,#fff0f6);
+    font-family:Arial,sans-serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+#start{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+button{
+    padding:20px 40px;
+    border:none;
+    border-radius:50px;
+    background:#ff5c8a;
+    color:white;
+    font-size:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+#content{
+    display:none;
+    padding:30px;
+}
+
+h1{
+    color:#ff3b7a;
+}
+
+.photo{
+    width:280px;
+    max-width:90%;
+    border-radius:25px;
+    margin:20px 0;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px auto;
+    width:85%;
+    border-radius:20px;
+    font-size:22px;
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    animation:fly 6s linear forwards;
+}
+
+@keyframes fly{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="start">
+
+<button onclick="reveal()">
+💖 Press to Reveal 💖
+</button>
+
+</div>
+
+<div id="content">
+
+<h1>Happy Birthday Malaika 🥰</h1>
+
+<img class="photo" src="malaika1.jpg">
+
+<div class="card">
+I love you soooo much princess 💗
+</div>
+
+<img class="photo" src="malaika2.jpg">
+
+<div class="card">
+Even the moon is inspired by your beauty 🌙✨
+</div>
+
+<img class="photo" src="malaika3.jpg">
+
+<div class="card">
+My queen without crown 👑❤️
+</div>
+
+<div class="card">
+May your smile always stay beautiful ✨💖
+</div>
+
+</div>
+
+<script>
+
+const emojis = [
+"💋","🥰","💗","❤️","💕",
+"💖","💞","🌸","✨","👑"
+];
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerText=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(25+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+function reveal(){
+
+document.getElementById("start").style.display="none";
+
+document.getElementById("content").style.display="block";
+
+setInterval(createHeart,120);
+
+}
+
+</script>
+
+</body>
+</html>
