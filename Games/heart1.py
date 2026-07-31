@@ -9,8 +9,14 @@ st.set_page_config(page_title="Parametric Heart Art", page_icon="❤️")
 st.title("❤️ Parametric Heart Generator")
 st.write("Generates a heart pattern live on the screen.")
 
-# Add an interactive control speed slider
-speed = st.slider("Animation Speed", min_value=0.0, max_value=0.1, value=0.02, step=0.01)
+# Expanded speed range to allow much slower delays (0.01s to 0.5s per frame)
+speed = st.slider(
+    "Delay per frame (seconds)", 
+    min_value=0.01, 
+    max_value=0.50, 
+    value=0.10,  # Slowed down default delay (100ms per frame)
+    step=0.01
+)
 start_button = st.button("Re-draw Heart")
 
 # Canvas configuration
@@ -57,5 +63,4 @@ for i in range(120):
     placeholder.image(image, caption=f"Drawing frame {i + 1}/120...", use_container_width=True)
     
     # Pause briefly between frames to show drawing progression
-    if speed > 0:
-        time.sleep(speed)
+    time.sleep(speed)
