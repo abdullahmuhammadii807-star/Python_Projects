@@ -1,2 +1,2 @@
 streamlit
-pygame
+pygame==2.5.2
