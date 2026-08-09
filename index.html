@@ -11,14 +11,10 @@
         html, body {
             height: 100%;
             margin: 0;
-            background-color: #000000;
+            background-color: #050508;
             color: #fff;
             font-family: 'Helvetica Neue', Arial, Helvetica, sans-serif;
             overflow: hidden;
-        }
-
-        a {
-            color: #88f;
         }
 
         #menu {
@@ -42,13 +38,13 @@
             font-weight: bold;
             letter-spacing: 1px;
             transition: all 0.3s ease;
-            border-radius: 2px;
+            border-radius: 4px;
         }
 
         button:hover {
             background-color: rgba(0, 255, 255, 0.5);
             color: #fff;
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
         }
 
         button:active {
@@ -56,62 +52,196 @@
             background-color: rgba(0, 255, 255, 0.75);
         }
 
+        /* Base Element Card Styling */
         .element {
             width: 120px;
             height: 160px;
-            box-shadow: 0px 0px 12px rgba(0, 255, 255, 0.5);
-            border: 1px solid rgba(127, 255, 255, 0.25);
+            box-shadow: 0px 0px 12px rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             font-family: Helvetica, sans-serif;
             text-align: center;
             line-height: normal;
-            cursor: default;
-            background-color: rgba(0, 127, 127, 0.35);
-            transition: background-color 0.3s ease;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
         }
 
         .element:hover {
-            box-shadow: 0px 0px 20px rgba(0, 255, 255, 0.8);
-            border: 1px solid rgba(127, 255, 255, 0.75);
-            background-color: rgba(0, 200, 200, 0.5);
+            transform: scale(1.15);
+            z-index: 100;
+            border-color: #ffffff !important;
+            box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.9) !important;
         }
 
         .element .number {
             position: absolute;
-            top: 10px;
+            top: 8px;
             right: 10px;
             font-size: 12px;
-            color: rgba(127, 255, 255, 0.75);
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.85);
         }
 
         .element .symbol {
             position: absolute;
-            top: 35px;
+            top: 32px;
             left: 0px;
             right: 0px;
-            font-size: 50px;
+            font-size: 46px;
             font-weight: bold;
-            color: rgba(255, 255, 255, 0.9);
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.95);
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
         }
 
         .element .details {
             position: absolute;
-            bottom: 15px;
+            bottom: 12px;
             left: 0px;
             right: 0px;
             font-size: 11px;
-            color: rgba(127, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.3;
+        }
+
+        /* Category Color Scheme Classes */
+        .cat-reactive-nonmetal { background: rgba(0, 180, 216, 0.35); border-color: rgba(0, 180, 216, 0.7); box-shadow: 0 0 12px rgba(0, 180, 216, 0.4); }
+        .cat-noble-gas          { background: rgba(157, 78, 221, 0.35); border-color: rgba(157, 78, 221, 0.7); box-shadow: 0 0 12px rgba(157, 78, 221, 0.4); }
+        .cat-alkali-metal       { background: rgba(239, 71, 111, 0.35); border-color: rgba(239, 71, 111, 0.7); box-shadow: 0 0 12px rgba(239, 71, 111, 0.4); }
+        .cat-alkaline-earth     { background: rgba(255, 131, 0, 0.35); border-color: rgba(255, 131, 0, 0.7); box-shadow: 0 0 12px rgba(255, 131, 0, 0.4); }
+        .cat-metalloid          { background: rgba(6, 214, 160, 0.35); border-color: rgba(6, 214, 160, 0.7); box-shadow: 0 0 12px rgba(6, 214, 160, 0.4); }
+        .cat-post-transition    { background: rgba(17, 138, 178, 0.35); border-color: rgba(17, 138, 178, 0.7); box-shadow: 0 0 12px rgba(17, 138, 178, 0.4); }
+        .cat-transition-metal   { background: rgba(255, 209, 102, 0.35); border-color: rgba(255, 209, 102, 0.7); box-shadow: 0 0 12px rgba(255, 209, 102, 0.4); }
+        .cat-lanthanide         { background: rgba(247, 37, 133, 0.35); border-color: rgba(247, 37, 133, 0.7); box-shadow: 0 0 12px rgba(247, 37, 133, 0.4); }
+        .cat-actinide           { background: rgba(114, 9, 183, 0.35); border-color: rgba(114, 9, 183, 0.7); box-shadow: 0 0 12px rgba(114, 9, 183, 0.4); }
+
+        /* Popup Properties Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #121420;
+            border: 2px solid #00f0ff;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+            border-radius: 12px;
+            padding: 30px 30px 20px 30px;
+            width: 320px;
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            outline: none;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .modal-symbol {
+            font-size: 64px;
+            font-weight: bold;
+            color: #00f0ff;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+            margin: 10px 0 5px 0;
+        }
+
+        .modal-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 10px;
+        }
+
+        .modal-info {
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .modal-info span {
+            float: right;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* Attribution Footer inside Modal */
+        .modal-attribution {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(0, 240, 255, 0.3);
+            font-size: 13px;
+            font-weight: 600;
+            color: #00f0ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
         }
     </style>
 </head>
 <body>
 
     <div id="container"></div>
+
     <div id="menu">
         <button id="table">TABLE</button>
         <button id="sphere">SPHERE</button>
         <button id="helix">HELIX</button>
         <button id="grid">GRID</button>
+    </div>
+
+    <!-- Element Properties Modal Popup -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div id="modal-symbol" class="modal-symbol">H</div>
+            <div id="modal-name" class="modal-name">Hydrogen</div>
+            <div class="modal-info">
+                <div>Atomic Number: <span id="modal-num">1</span></div>
+                <div>Atomic Mass: <span id="modal-mass">1.00794</span></div>
+                <div>Group / Column: <span id="modal-col">1</span></div>
+                <div>Period / Row: <span id="modal-row">1</span></div>
+                <div>Category: <span id="modal-cat">Nonmetal</span></div>
+            </div>
+            <div class="modal-attribution">By Sir Abdullah</div>
+        </div>
     </div>
 
     <!-- Include Three.js & Libraries via CDN -->
@@ -242,6 +372,24 @@
             'Og', 'Oganesson', '(294)', 18, 7
         ];
 
+        // Helper function to get chemical category and CSS class
+        function getCategoryInfo(symbol, col, row) {
+            if (row === 9) return { name: 'Lanthanide', class: 'cat-lanthanide' };
+            if (row === 10) return { name: 'Actinide', class: 'cat-actinide' };
+            if (col === 18) return { name: 'Noble Gas', class: 'cat-noble-gas' };
+            if (col === 1 && symbol !== 'H') return { name: 'Alkali Metal', class: 'cat-alkali-metal' };
+            if (col === 2) return { name: 'Alkaline Earth Metal', class: 'cat-alkaline-earth' };
+            if (col >= 3 && col <= 12) return { name: 'Transition Metal', class: 'cat-transition-metal' };
+            
+            const metalloids = ['B', 'Si', 'Ge', 'As', 'Sb', 'Te', 'At'];
+            if (metalloids.includes(symbol)) return { name: 'Metalloid', class: 'cat-metalloid' };
+
+            const postTransition = ['Al', 'Ga', 'In', 'Sn', 'Tl', 'Pb', 'Bi', 'Po', 'Nh', 'Fl', 'Mc', 'Lv'];
+            if (postTransition.includes(symbol)) return { name: 'Post-Transition Metal', class: 'cat-post-transition' };
+
+            return { name: 'Reactive Nonmetal', class: 'cat-reactive-nonmetal' };
+        }
+
         let camera, scene, renderer, controls;
         const objects = [];
         const targets = { table: [], sphere: [], helix: [], grid: [] };
@@ -257,23 +405,45 @@
 
             // Create Table Objects
             for (let i = 0; i < tableData.length; i += 5) {
+                const atomicNum = (i / 5) + 1;
+                const symbolStr = tableData[i];
+                const nameStr = tableData[i + 1];
+                const massStr = tableData[i + 2];
+                const colVal = tableData[i + 3];
+                const rowVal = tableData[i + 4];
+
+                const catInfo = getCategoryInfo(symbolStr, colVal, rowVal);
+
                 const element = document.createElement('div');
-                element.className = 'element';
+                element.className = `element ${catInfo.class}`;
 
                 const number = document.createElement('div');
                 number.className = 'number';
-                number.textContent = (i / 5) + 1;
+                number.textContent = atomicNum;
                 element.appendChild(number);
 
                 const symbol = document.createElement('div');
                 symbol.className = 'symbol';
-                symbol.textContent = tableData[i];
+                symbol.textContent = symbolStr;
                 element.appendChild(symbol);
 
                 const details = document.createElement('div');
                 details.className = 'details';
-                details.innerHTML = tableData[i + 1] + '<br>' + tableData[i + 2];
+                details.innerHTML = nameStr + '<br>' + massStr;
                 element.appendChild(details);
+
+                // Add Click Event Listener for Property Modal Popup
+                element.addEventListener('click', () => {
+                    document.getElementById('modal-symbol').textContent = symbolStr;
+                    document.getElementById('modal-name').textContent = nameStr;
+                    document.getElementById('modal-num').textContent = atomicNum;
+                    document.getElementById('modal-mass').textContent = massStr;
+                    document.getElementById('modal-col').textContent = colVal;
+                    document.getElementById('modal-row').textContent = rowVal;
+                    document.getElementById('modal-cat').textContent = catInfo.name;
+
+                    document.getElementById('modal-overlay').classList.add('active');
+                });
 
                 const objectCSS = new THREE.CSS3DObject(element);
                 objectCSS.position.x = Math.random() * 4000 - 2000;
@@ -285,10 +455,16 @@
 
                 // Target position in Table layout
                 const objectTable = new THREE.Object3D();
-                objectTable.position.x = (tableData[i + 3] * 140) - 1330;
-                objectTable.position.y = - (tableData[i + 4] * 180) + 990;
+                objectTable.position.x = (colVal * 140) - 1330;
+                objectTable.position.y = - (rowVal * 180) + 990;
                 targets.table.push(objectTable);
             }
+
+            // Modal Close Events
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal-overlay').addEventListener('click', (e) => {
+                if (e.target.id === 'modal-overlay') closeModal();
+            });
 
             // Sphere Layout
             const vectorSphere = new THREE.Vector3();
@@ -354,6 +530,10 @@
             transform(targets.table, 2000);
 
             window.addEventListener('resize', onWindowResize);
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
         }
 
         function transform(targetsLayout, duration) {
